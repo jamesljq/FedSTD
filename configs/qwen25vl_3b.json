@@ -1,0 +1,56 @@
+{
+  "seed": 42,
+  "output_dir": "runs/fedstd",
+  "model": {
+    "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "lora_rank": 8,
+    "lora_alpha": 16.0,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "target_layer_indices": null,
+    "adapt_connector": true,
+    "attn_implementation": "sdpa",
+    "gradient_checkpointing": false,
+    "image_min_pixels": 3136,
+    "image_max_pixels": 401408
+  },
+  "data": {
+    "root": "../FedSTD-data/federated_real_available"
+  },
+  "federated": {
+    "num_clients": 5,
+    "num_stages": 3
+  },
+  "training": {
+    "rounds": 1,
+    "local_steps": 50,
+    "batch_size": 1,
+    "replay_batch_size": 1,
+    "learning_rate": 1e-05,
+    "weight_decay": 0.0,
+    "grad_clip": 1.0
+  },
+  "replay": {
+    "budget": 200,
+    "beta": 0.5,
+    "eps": 1e-08
+  },
+  "distillation": {
+    "lambda_temporal": 0.5,
+    "lambda_spatial": 0.5,
+    "temperature": 1.0
+  },
+  "aggregation": {
+    "method": "kde",
+    "eps": 1e-08
+  }
+}

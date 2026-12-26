@@ -1,0 +1,5 @@
+torch>=2.4,<3
+transformers>=4.51,<4.58
+tokenizers>=0.20
+Pillow>=10
+numpy>=1.24
